@@ -446,6 +446,164 @@ h1.title{
   color: var(--ink);
 }
 
+/* ============ תמונה ניתנת להגדלה, גלילה וסגירה ============ */
+.section-box.zoom-box {
+  padding: 14px;
+}
+
+.zoom-thumb-container {
+  position: relative;
+  cursor: zoom-in;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zoom-thumb-container:hover {
+  border-color: var(--red);
+  box-shadow: var(--shadow);
+}
+
+.zoom-thumb-img {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.zoom-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(32, 21, 15, 0.85);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.img-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(9, 13, 22, 0.92);
+  backdrop-filter: blur(4px);
+  flex-direction: column;
+}
+
+.img-modal.open {
+  display: flex;
+}
+
+.img-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--line);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.img-modal-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.img-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.img-modal-btn {
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.img-modal-btn:hover {
+  border-color: var(--red);
+  color: var(--red-text);
+}
+
+.img-modal-btn.close-btn {
+  background: var(--red);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.img-modal-btn.close-btn:hover {
+  background: #991b1b;
+  color: #ffffff;
+}
+
+.img-modal-zoom-level {
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--term);
+  background: var(--term-soft);
+  border: 1.5px solid var(--term);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-width: 60px;
+  text-align: center;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.img-modal-viewport {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  padding: 24px;
+  direction: ltr;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.img-modal-viewport.dragging {
+  cursor: grabbing;
+}
+
+.img-modal-img {
+  display: block;
+  margin: auto;
+  flex-shrink: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  background: #ffffff;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* ============ מבדק, חלונית מורה ורפלקציה ============ */
 .teacher-access-card {
   background: var(--cream);
@@ -822,6 +980,9 @@ footer {
     max-height: 70vh;
     overflow-y: auto;
   }
+  .img-modal-toolbar { padding: 10px 12px; }
+  .img-modal-title { display: none; }
+  .img-modal-viewport { padding: 12px; }
 }
 </style>
 </head>
@@ -892,13 +1053,10 @@ footer {
             </p>
           </div>
 
-          <div class="section-box">
-            <h4>תפקידים מרכזיים בשכבה 4</h4>
-            <div class="spec-grid">
-              <div class="spec-card"><span><span class="en">Segmentation</span></span><b>פירוק מידע גדול לחלקים קטנים</b></div>
-              <div class="spec-card"><span><span class="en">Multiplexing</span></span><b>ניהול שיחות של כמה אפליקציות במקביל</b></div>
-              <div class="spec-card"><span>מזהה יישום</span><b>מספרי פורטים <span class="en">Source & Destination Ports</span></b></div>
-              <div class="spec-card"><span>בקרת זרימה ושגיאות</span><b>וידוא שהמידע מגיע בשלם ובסדר הנכון</b></div>
+          <div class="section-box zoom-box">
+            <div class="zoom-thumb-container" onclick="openImageModal(this.querySelector('img').src, this.querySelector('img').alt)" role="button" tabindex="0" aria-label="לחץ להגדלת התמונה" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal(this.querySelector('img').src, this.querySelector('img').alt);}">
+              <img class="zoom-thumb-img" src="https://lh3.googleusercontent.com/d/1hdgzxmNk9AZVjuTfRm49VAaUftG7kfyZ" alt="תמונה - שכבה 4">
+              <span class="zoom-badge">🔍 לחצו להגדלה, גלילה וזום</span>
             </div>
           </div>
 
@@ -1209,6 +1367,23 @@ footer {
   </div>
 </div>
 
+<!-- חלונית הגדלת תמונה (Lightbox) -->
+<div id="imgModal" class="img-modal" aria-hidden="true" role="dialog" aria-label="תצוגת תמונה מוגדלת">
+  <div class="img-modal-toolbar">
+    <span class="img-modal-title">תצוגה מוגדלת (גרירה או גלילה להזזה • Ctrl + גלגלת לזום)</span>
+    <div class="img-modal-controls">
+      <button type="button" class="img-modal-btn" onclick="zoomImage(-0.25)" aria-label="הקטן תמונה">−</button>
+      <span id="zoomLevelText" class="img-modal-zoom-level">100%</span>
+      <button type="button" class="img-modal-btn" onclick="zoomImage(0.25)" aria-label="הגדל תמונה">+</button>
+      <button type="button" class="img-modal-btn" onclick="resetZoom()">איפוס</button>
+      <button type="button" class="img-modal-btn close-btn" onclick="closeImageModal()">✕ סגירה</button>
+    </div>
+  </div>
+  <div id="imgModalViewport" class="img-modal-viewport">
+    <img id="imgModalImg" class="img-modal-img" src="" alt="" draggable="false">
+  </div>
+</div>
+
 <footer>
   <span class="mono">session: שכבה 4 - שכבת התעבורה // אקדמיית השותפים // TCP, UDP, Ports & Sockets // בהצלחה</span>
 </footer>
@@ -1248,6 +1423,149 @@ function expandBot(evt){
     widget.classList.remove("collapsed");
   }
 }
+
+/* ============ לוגיקת הגדלה, גלילה וסגירה של תמונה ============ */
+const imgModal = document.getElementById('imgModal');
+const imgModalViewport = document.getElementById('imgModalViewport');
+const imgModalImg = document.getElementById('imgModalImg');
+const zoomLevelText = document.getElementById('zoomLevelText');
+
+let currentZoom = 1;
+let baseImgWidth = 0;
+let isDragging = false;
+let dragMoved = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let startScrollLeft = 0;
+let startScrollTop = 0;
+
+function openImageModal(src, alt) {
+  imgModalImg.src = src;
+  imgModalImg.alt = alt || '';
+  imgModal.classList.add('open');
+  imgModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  resetZoom();
+}
+
+function closeImageModal() {
+  imgModal.classList.remove('open');
+  imgModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  isDragging = false;
+  imgModalViewport.classList.remove('dragging');
+}
+
+function applyZoom(newZoom) {
+  newZoom = Math.max(0.5, Math.min(4, Math.round(newZoom * 100) / 100));
+
+  if (newZoom === 1) {
+    currentZoom = 1;
+    baseImgWidth = 0;
+    imgModalImg.style.width = '';
+    imgModalImg.style.maxWidth = '100%';
+    imgModalImg.style.maxHeight = '100%';
+    zoomLevelText.textContent = '100%';
+    imgModalViewport.scrollTop = 0;
+    imgModalViewport.scrollLeft = 0;
+    return;
+  }
+
+  if (!baseImgWidth) {
+    baseImgWidth = imgModalImg.getBoundingClientRect().width || imgModalImg.naturalWidth || 800;
+  }
+
+  const prevRatio = currentZoom > 0 ? newZoom / currentZoom : 1;
+  const centerX = (imgModalViewport.scrollLeft + imgModalViewport.clientWidth / 2) * prevRatio;
+  const centerY = (imgModalViewport.scrollTop + imgModalViewport.clientHeight / 2) * prevRatio;
+
+  currentZoom = newZoom;
+  imgModalImg.style.maxWidth = 'none';
+  imgModalImg.style.maxHeight = 'none';
+  imgModalImg.style.width = Math.round(baseImgWidth * currentZoom) + 'px';
+  zoomLevelText.textContent = Math.round(currentZoom * 100) + '%';
+
+  imgModalViewport.scrollLeft = Math.max(0, centerX - imgModalViewport.clientWidth / 2);
+  imgModalViewport.scrollTop = Math.max(0, centerY - imgModalViewport.clientHeight / 2);
+}
+
+function zoomImage(delta) {
+  applyZoom(currentZoom + delta);
+}
+
+function resetZoom() {
+  applyZoom(1);
+}
+
+imgModalImg.addEventListener('dblclick', function() {
+  if (currentZoom === 1) {
+    applyZoom(2);
+  } else {
+    resetZoom();
+  }
+});
+
+imgModalViewport.addEventListener('mousedown', function(e) {
+  if (e.button !== 0) return;
+  isDragging = true;
+  dragMoved = false;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  startScrollLeft = imgModalViewport.scrollLeft;
+  startScrollTop = imgModalViewport.scrollTop;
+  imgModalViewport.classList.add('dragging');
+});
+
+window.addEventListener('mousemove', function(e) {
+  if (!isDragging) return;
+  const dx = e.clientX - dragStartX;
+  const dy = e.clientY - dragStartY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+    dragMoved = true;
+  }
+  imgModalViewport.scrollLeft = startScrollLeft - dx;
+  imgModalViewport.scrollTop = startScrollTop - dy;
+});
+
+window.addEventListener('mouseup', function() {
+  if (!isDragging) return;
+  isDragging = false;
+  imgModalViewport.classList.remove('dragging');
+});
+
+imgModalViewport.addEventListener('click', function(e) {
+  if (dragMoved) {
+    dragMoved = false;
+    return;
+  }
+  if (e.target === imgModalViewport) {
+    closeImageModal();
+  }
+});
+
+imgModalViewport.addEventListener('wheel', function(e) {
+  if (e.ctrlKey || e.metaKey) {
+    e.preventDefault();
+    const step = e.deltaY < 0 ? 0.25 : -0.25;
+    zoomImage(step);
+  }
+}, { passive: false });
+
+document.addEventListener('keydown', function(e) {
+  if (!imgModal.classList.contains('open')) return;
+  if (e.key === 'Escape') {
+    closeImageModal();
+  } else if (e.key === '+' || e.key === '=') {
+    e.preventDefault();
+    zoomImage(0.25);
+  } else if (e.key === '-' || e.key === '_') {
+    e.preventDefault();
+    zoomImage(-0.25);
+  } else if (e.key === '0') {
+    e.preventDefault();
+    resetZoom();
+  }
+});
 
 const quizAnswers = {
   q1: { correct: 'b', text: 'ב-TCP יחידת המידע נקראת Segment (מקטע).' },
