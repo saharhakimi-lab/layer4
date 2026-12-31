@@ -469,7 +469,7 @@ h1.title{
 .zoom-thumb-img {
   width: 100%;
   height: auto;
-  max-height: 460px;
+  max-height: 600px;
   object-fit: contain;
   display: block;
   margin: 0 auto;
@@ -1072,40 +1072,13 @@ footer {
 
     <!-- TAB 2 -->
     <div id="ports" class="tab-content">
-      <div class="component-grid">
-        <div class="comp-media">
-          <img class="comp-img" src="https://lh3.googleusercontent.com/d/1dvUIqO1nzIGRB_3s9Tnq890Ue1HO_t9s" alt="פורטים">
-          <div class="meta-box">
-            <div class="meta-item"><span class="meta-label">טווח פורטים:</span><span class="meta-val"><span class="en">0 – 65535</span></span></div>
-            <div class="meta-item"><span class="meta-label"><span class="en">Well-Known</span>:</span><span class="meta-val"><span class="en">0 – 1023</span></span></div>
-            <div class="meta-item"><span class="meta-label"><span class="en">Registered</span>:</span><span class="meta-val"><span class="en">1024 – 49151</span></span></div>
-            <div class="meta-item"><span class="meta-label"><span class="en">Dynamic/Private</span>:</span><span class="meta-val"><span class="en">49152 – 65535</span></span></div>
-          </div>
-        </div>
-        <div class="comp-details">
-          <h3 class="comp-title">פורטים <span class="en">Ports</span> וסוקטים <span class="en">Sockets</span></h3>
-          
-          <div class="section-box">
-            <p>
-              פורט הוא מספר לוגי בין <span class="en">0</span> ל-<span class="en">65535</span> שמזהה תוכנה או שירות ספציפי במחשב. כשמשלבים כתובת <span class="en">IP</span> יחד עם מספר פורט למשל: <span class="en">192.168.1.10:80</span>, מקבלים נקודת קצה יחידה במינה שנקראת <strong><span class="en">Socket</span></strong>!
-            </p>
-          </div>
+      <div class="comp-details">
+        <h3 class="comp-title">פורטים <span class="en">Ports</span> וסוקטים <span class="en">Sockets</span></h3>
 
-          <div class="section-box">
-            <h4>פורטים מפורסמים שחובה להכיר <span class="en">Well-Known Ports</span></h4>
-            <div class="spec-grid">
-              <div class="spec-card"><span><span class="en">HTTP / HTTPS</span></span><b><span class="en">Port 80</span> / <span class="en">Port 443</span></b></div>
-              <div class="spec-card"><span><span class="en">DNS</span> תרגום שמות</span><b><span class="en">Port 53</span> - <span class="en">UDP/TCP</span></b></div>
-              <div class="spec-card"><span><span class="en">DHCP</span> חלוקת <span class="en">IP</span></span><b><span class="en">Port 67 / 68</span> - <span class="en">UDP</span></b></div>
-              <div class="spec-card"><span><span class="en">SSH / FTP</span></span><b><span class="en">Port 22</span> / <span class="en">Port 21</span> - <span class="en">TCP</span></b></div>
-            </div>
-          </div>
-
-          <div class="section-box">
-            <h4>טיפ של השותפים</h4>
-            <p>
-              כשאתם פותחים טאב בדפדפן, המחשב שלכם מנפיק פורט מקור אקראי גבוה <span class="en">Ephemeral Port</span> למשל <span class="en">52431</span> ופונה לפורט יעד מוכר בשרת למשל <span class="en">443</span>. ככה השרת יודע בדיוק לאיזה טאב ספציפי להחזיר את התשובה!
-            </p>
+        <div class="section-box zoom-box">
+          <div class="zoom-thumb-container" onclick="openImageModal(this.querySelector('img').src, this.querySelector('img').alt)" role="button" tabindex="0" aria-label="לחץ להגדלת התמונה" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal(this.querySelector('img').src, this.querySelector('img').alt);}">
+            <img class="zoom-thumb-img" src="https://lh3.googleusercontent.com/d/1S9OAgj2WeO9udjKJALF4rnTNXcg6UtcU" alt="תמונה - פורטים ושקעים">
+            <span class="zoom-badge">🔍 לחצו להגדלה, גלילה וזום</span>
           </div>
         </div>
       </div>
@@ -1113,40 +1086,13 @@ footer {
 
     <!-- TAB 3 -->
     <div id="tcp" class="tab-content">
-      <div class="component-grid">
-        <div class="comp-media">
-          <img class="comp-img" src="https://lh3.googleusercontent.com/d/1IxNhWSms30zv4h_h0O82rFfWN_brUt7T" alt="פרוטוקול TCP">
-          <div class="meta-box">
-            <div class="meta-item"><span class="meta-label">סוג פרוטוקול:</span><span class="meta-val"><span class="en">Connection-Oriented</span></span></div>
-            <div class="meta-item"><span class="meta-label">יחידת <span class="en">PDU</span>:</span><span class="meta-val"><span class="en">Segment</span> מקטע</span></div>
-            <div class="meta-item"><span class="meta-label">אמינות:</span><span class="meta-val"><span class="en">High - 100% Guaranteed</span></span></div>
-            <div class="meta-item"><span class="meta-label">מנגנון חיבור:</span><span class="meta-val"><span class="en">3-Way Handshake</span></span></div>
-          </div>
-        </div>
-        <div class="comp-details">
-          <h3 class="comp-title">פרוטוקול <span class="en">TCP</span> - <span class="en">Transmission Control Protocol</span></h3>
-          
-          <div class="section-box">
-            <p>
-              <span class="en">TCP</span> هو פרוטוקול מוכוון חיבור <span class="en">Connection-Oriented</span>. לפני שהוא שולח בייט אחד של דאטה, הוא יוצר קשר עם הצד השני, מוודא שהוא ערני ומוכן לקבל מידע. אם מקטע הלך לאיבוד בדרך - <span class="en">TCP</span> מזהה זאת ומשדר אותו מחדש! מתאים ליישומים שבהם אסור לאבד אפילו ביט אחד (אתרי אינטרנט, העברות כספיות, קבצים, מיילים).
-            </p>
-          </div>
+      <div class="comp-details">
+        <h3 class="comp-title">פרוטוקול <span class="en">TCP</span> - <span class="en">Transmission Control Protocol</span></h3>
 
-          <div class="section-box">
-            <h4>מנגנוני הליבה של <span class="en">TCP</span></h4>
-            <div class="spec-grid">
-              <div class="spec-card"><span>לחיצת יד משולשת</span><b><span class="en">SYN &rarr; SYN-ACK &rarr; ACK</span></b></div>
-              <div class="spec-card"><span>אישור קבלה <span class="en">ACK</span></span><b><span class="en">Acknowledgment Number</span></b></div>
-              <div class="spec-card"><span>בקרת עומסים</span><b><span class="en">Sliding Window Mechanism</span></b></div>
-              <div class="spec-card"><span>סיום התקשרות</span><b><span class="en">FIN &rarr; ACK &rarr; FIN &rarr; ACK</span></b></div>
-            </div>
-          </div>
-
-          <div class="section-box">
-            <h4>טיפ של השותפים</h4>
-            <p>
-              זוכרים את לחיצת היד? <span class="en">SYN</span> "אחי אפשר לדבר?", <span class="en">SYN-ACK</span> "כן אחי בכיף!", <span class="en">ACK</span> "סגור, מתחילים לשלוח!". בלי 3 הצעדים האלה - אין תקשורת <span class="en">TCP</span>!
-            </p>
+        <div class="section-box zoom-box">
+          <div class="zoom-thumb-container" onclick="openImageModal(this.querySelector('img').src, this.querySelector('img').alt)" role="button" tabindex="0" aria-label="לחץ להגדלת התמונה" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal(this.querySelector('img').src, this.querySelector('img').alt);}">
+            <img class="zoom-thumb-img" src="https://lh3.googleusercontent.com/d/1efWvIm-_FZFs9oXeKW2PAZpsClXqWFZ6" alt="תמונה - פרוטוקול TCP">
+            <span class="zoom-badge">🔍 לחצו להגדלה, גלילה וזום</span>
           </div>
         </div>
       </div>
@@ -1154,40 +1100,13 @@ footer {
 
     <!-- TAB 4 -->
     <div id="udp" class="tab-content">
-      <div class="component-grid">
-        <div class="comp-media">
-          <img class="comp-img" src="https://lh3.googleusercontent.com/d/1IxNhWSms30zv4h_h0O82rFfWN_brUt7T" alt="פרוטוקול UDP">
-          <div class="meta-box">
-            <div class="meta-item"><span class="meta-label">סוג פרוטוקול:</span><span class="meta-val"><span class="en">Connectionless</span></span></div>
-            <div class="meta-item"><span class="meta-label">יחידת <span class="en">PDU</span>:</span><span class="meta-val"><span class="en">Datagram</span> דאטאגרם</span></div>
-            <div class="meta-item"><span class="meta-label">מהירות:</span><span class="meta-val"><span class="en">Ultra Fast / Low Overhead</span></span></div>
-            <div class="meta-item"><span class="meta-label">ערבות להגעה:</span><span class="meta-val"><span class="en">Best-Effort</span> - אין <span class="en">ACK</span></span></div>
-          </div>
-        </div>
-        <div class="comp-details">
-          <h3 class="comp-title">פרוטוקול <span class="en">UDP</span> - <span class="en">User Datagram Protocol</span></h3>
-          
-          <div class="section-box">
-            <p>
-              <span class="en">UDP</span> הוא פרוטוקול ללא חיבור <span class="en">Connectionless</span>. הוא לא מבצע לחיצת יד, לא מבקש אישורי קבלה <span class="en">ACK</span> ולא משדר מחדש חבילות שנפלו. הוא פשוט יורה את ה<strong>דאטאגרמות <span class="en">Datagrams</span></strong> לאוויר בשיא המהירות! מתאים ליישומים בזמן אמת שבהם מהירות חשובה יותר מכל פריים בודד שנשמט (משחקי רשת, שיחות זום/וידאו, שידורי לייב, <span class="en">DNS</span>).
-            </p>
-          </div>
+      <div class="comp-details">
+        <h3 class="comp-title">פרוטוקול <span class="en">UDP</span> - <span class="en">User Datagram Protocol</span></h3>
 
-          <div class="section-box">
-            <h4>תכונות מפתח של <span class="en">UDP</span></h4>
-            <div class="spec-grid">
-              <div class="spec-card"><span><span class="en">Header</span> קל משקל</span><b><span class="en">8 Bytes</span> בלבד לעומת <span class="en">20</span> ב-<span class="en">TCP</span></b></div>
-              <div class="spec-card"><span>אפס השהיה <span class="en">Latency</span></span><b>אין לחיצת יד בתחילה</b></div>
-              <div class="spec-card"><span>ללא <span class="en">Re-transmission</span></span><b>חבילה שנפלה - הלכה לבלי שוב</b></div>
-              <div class="spec-card"><span>שימושים נפוצים</span><b><span class="en">VoIP, Streaming, Gaming, DNS</span></b></div>
-            </div>
-          </div>
-
-          <div class="section-box">
-            <h4>טיפ של השותפים</h4>
-            <p>
-              בדיחת רשת קלאסית: "הייתי מספר לכם בדיחה על <span class="en">UDP</span>... אבל לא אכפת לי אם ירדתם לסוף דעתי או אם היא בכלל הגיעה אליכם!" 😂
-            </p>
+        <div class="section-box zoom-box">
+          <div class="zoom-thumb-container" onclick="openImageModal(this.querySelector('img').src, this.querySelector('img').alt)" role="button" tabindex="0" aria-label="לחץ להגדלת התמונה" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal(this.querySelector('img').src, this.querySelector('img').alt);}">
+            <img class="zoom-thumb-img" src="https://lh3.googleusercontent.com/d/1TGfDm9qdROTTikOnfA_7dt96MzIRD1xt" alt="תמונה - פרוטוקול UDP">
+            <span class="zoom-badge">🔍 לחצו להגדלה, גלילה וזום</span>
           </div>
         </div>
       </div>
@@ -1640,3 +1559,4 @@ function revealTeacherAnswers() {
 
 </body>
 </html>
+```[cite: 1]
